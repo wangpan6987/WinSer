@@ -108,6 +108,18 @@ Server - 20251102/
 - 串口的打开和关闭
 - 串口数据的读写
 
+### 修复问题
+ 1. 修复：
+    - MyServer.cpp:190 改为 delete add;
+    - ServerDlg.cpp:1093, 1096 改为 delete[] mac; 和 delete[] buf;
+    - 添加 WSACleanup 调用
+  2. 重要修复：
+    - 修复 malloc 失败后的错误处理逻辑
+    - 保存并关闭 CreateThread 返回的句柄
+  3. 代码优化：
+    - 移除不必要的 shared_ptr 包装
+    - 统一资源管理方式，建议使用 RAII 模式
+
 ## 注意事项
 
 - 确保防火墙允许程序访问网络
