@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="gb2312"?>
+<Exhibitions>
+    <exhibition>
+        <name>量子科技与产业</name>
+        <ip>192.168.1.27</ip>
+        <ProjectorIP>null</ProjectorIP>
+        <MAC>08-62-66-28-fc-9a</MAC>
+    </exhibition>
+    <exhibition>
+        <name>行业应用1</name>
+        <ip>192.168.1.30</ip>
+        <ProjectorIP>null</ProjectorIP>
+        <MAC>60-be-b4-23-b1-97</MAC>
+    </exhibition>
+</Exhibitions>

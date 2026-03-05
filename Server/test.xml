@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="gb2312"?>
+<Exhibitions>
+    <exhibition>
+        <name>用电知识问答</name>
+        <ip>192.168.1.1</ip>
+        <ProjectorIP>null</ProjectorIP>
+    </exhibition>
+    <exhibition>
+        <name>一度电的意义</name>
+        <ip>192.168.1.2</ip>
+        <ProjectorIP>null</ProjectorIP>
+    </exhibition>
+    <exhibition>
+        <name>拼接屏</name>
+        <ip>192.168.1.3</ip>
+        <ProjectorIP>null</ProjectorIP>
+    </exhibition>
+    <exhibition>
+        <name>你好</name>
+        <ip>192.168.1.28</ip>
+        <ProjectorIP>192.168.1.115</ProjectorIP>
+    </exhibition>
+</Exhibitions>

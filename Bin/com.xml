@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com>
+  <comId>COM3</comId>
+  <Baudrate>9600</Baudrate>
+  <light1>0</light1>
+  <light2>1</light2>
+  <light3>2</light3>
+  <light4>3</light4>
+  <light5>4</light5>
+  <light6>5</light6>
+  <light7>6</light7>
+  <light8>7</light8>
+  <light9>8</light9>
+  <light10>9</light10>
+  <light11>10</light11>
+  <light12>11</light12>
+  <net>
+    <port>23</port>
+    <ip>192.168.1.17</ip>
+  </net>
+  <!--闭馆等待时间,单位秒-->
+  <time>5</time>
+</com>
