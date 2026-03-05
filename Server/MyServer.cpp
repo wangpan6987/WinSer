@@ -60,7 +60,7 @@ LRESULT CMyServer::DefWindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 	switch( message )
 	{
 	case WM_SOCKETSEVER:
-		if(WSAGETSELECTERROR(lParam))	// ������
+		if(WSAGETSELECTERROR(lParam))	// 检查错误
 		{
 			swprintf_s( sMsg, L"Occured an error for socket %d, error code %d", wParam, WSAGETSELECTERROR(lParam) );
 			closesocket( wParam );
@@ -70,6 +70,7 @@ LRESULT CMyServer::DefWindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 				{
 					SendMessage(m_hwnd, WM_SUB_SCOKET, WPARAM(m_Client.at(i).ip), LPARAM(m_Client.at(i).s));
 					m_Client.erase( m_Client.begin()+i );
+					break;  // 修复：erase 后必须 break，否则可能越界
 				}
 			}
 			m_iTotalClients--;
@@ -138,7 +139,7 @@ LRESULT CMyServer::DefWindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 			{
 				SendMessage(m_hwnd, WM_CLOSELIGHT_ALL, 0, 0);
 			}
-			//�жϵƹ�
+			//判断灯光
 			{	
 				std::string szTemp = Buf;
 				int nPos = szTemp.find("openlight_sub");
@@ -157,11 +158,11 @@ LRESULT CMyServer::DefWindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 					SendMessage(m_hwnd, WM_CLOSELIGHT_SUB, atoi(cmd.c_str()), 0);
 				}
 			}
-			//�ж϶�ý��ָ��
+			//判断多媒体指令
 			{
 				SendMessage(m_hwnd, WM_MEDIA_CMD, (WPARAM)(Buf), 0);
 			}
-			//�ж�ע����Ϣ
+			//判断注册信息
 			{
 				sendbase* _sendbase = { 0 };
 				_sendbase = (sendbase*)Buf;
@@ -181,13 +182,14 @@ LRESULT CMyServer::DefWindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 				{
 					SendMessage(m_hwnd, WM_SUB_SCOKET, WPARAM(m_Client.at(i).ip), LPARAM(m_Client.at(i).s));
 					m_Client.erase( m_Client.begin()+i );
+					break;  // 修复：erase 后必须 break，否则可能越界
 				}
 			}
 			closesocket( wParam );
 			m_iTotalClients--;
 			break;
 		}
-		delete [] add;
+		delete add;  // 修复：使用 delete 而不是 delete[]，因为是单个对象
 		break;
 	}
 	return 0;

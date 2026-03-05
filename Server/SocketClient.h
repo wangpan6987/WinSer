@@ -13,6 +13,7 @@ public:
 	bool m_bRunThread;
 	char m_IP[20];
 	int  m_nPort;
+	HANDLE m_hThread;  // 添加：保存线程句柄以便正确关闭
 
 	static DWORD WINAPI ThreadFun(LPVOID lparam);
 	DWORD ThreadFun();
@@ -21,5 +22,6 @@ public:
 	int SendMsg(const char* msg, int len);
 private:
 	HWND m_hwnd;
+	SOCKET m_ClientSocket;  // 修复：将全局变量改为类成员变量
 };
 

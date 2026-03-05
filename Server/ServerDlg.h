@@ -26,6 +26,7 @@ class CServerDlg : public CDialogEx
 // 构造
 public:
 	CServerDlg(CWnd* pParent = NULL);	// 标准构造函数
+	~CServerDlg();
 
 // 对话框数据
 #ifdef AFX_DESIGN_TIME

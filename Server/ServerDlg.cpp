@@ -1,5 +1,5 @@
-
-// ServerDlg.cpp : ÊµÏÖÎÄ¼ş
+ï»¿
+// ServerDlg.cpp : å®ç°æ–‡ä»¶
 //
 
 #include "stdafx.h"
@@ -15,22 +15,22 @@
 #endif
 
 
-// ÓÃÓÚÓ¦ÓÃ³ÌĞò¡°¹ØÓÚ¡±²Ëµ¥ÏîµÄ CAboutDlg ¶Ô»°¿ò
+// ç”¨äºåº”ç”¨ç¨‹åºâ€œå…³äºâ€èœå•é¡¹çš„ CAboutDlg å¯¹è¯æ¡†
 
 class CAboutDlg : public CDialogEx
 {
 public:
 	CAboutDlg();
 
-// ¶Ô»°¿òÊı¾İ
+// å¯¹è¯æ¡†æ•°æ®
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_ABOUTBOX };
 #endif
 
 	protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV Ö§³Ö
+	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV æ”¯æŒ
 
-// ÊµÏÖ
+// å®ç°
 protected:
 	DECLARE_MESSAGE_MAP()
 };
@@ -48,7 +48,7 @@ BEGIN_MESSAGE_MAP(CAboutDlg, CDialogEx)
 END_MESSAGE_MAP()
 
 
-// CServerDlg ¶Ô»°¿ò
+// CServerDlg å¯¹è¯æ¡†
 
 
 CServerDlg::CServerDlg(CWnd* pParent /*=NULL*/)
@@ -71,6 +71,12 @@ CServerDlg::CServerDlg(CWnd* pParent /*=NULL*/)
 		MessageBox(L"Can't find the socket version required.");
 		return;
 	}
+}
+
+// ä¿®å¤ï¼šæ·»åŠ ææ„å‡½æ•°æ¸…ç† Winsock èµ„æº
+CServerDlg::~CServerDlg()
+{
+	WSACleanup();  // æ¸…ç† Winsock èµ„æº
 }
 
 void CServerDlg::DoDataExchange(CDataExchange* pDX)
@@ -101,15 +107,15 @@ BEGIN_MESSAGE_MAP(CServerDlg, CDialogEx)
 END_MESSAGE_MAP()
 
 
-// CServerDlg ÏûÏ¢´¦Àí³ÌĞò
+// CServerDlg æ¶ˆæ¯å¤„ç†ç¨‹åº
 
 BOOL CServerDlg::OnInitDialog()
 {
 	CDialogEx::OnInitDialog();
 
-	// ½«¡°¹ØÓÚ...¡±²Ëµ¥ÏîÌí¼Óµ½ÏµÍ³²Ëµ¥ÖĞ¡£
+	// å°†â€œå…³äº...â€èœå•é¡¹æ·»åŠ åˆ°ç³»ç»Ÿèœå•ä¸­ã€‚
 
-	// IDM_ABOUTBOX ±ØĞëÔÚÏµÍ³ÃüÁî·¶Î§ÄÚ¡£
+	// IDM_ABOUTBOX å¿…é¡»åœ¨ç³»ç»Ÿå‘½ä»¤èŒƒå›´å†…ã€‚
 	ASSERT((IDM_ABOUTBOX & 0xFFF0) == IDM_ABOUTBOX);
 	ASSERT(IDM_ABOUTBOX < 0xF000);
 
@@ -127,20 +133,20 @@ BOOL CServerDlg::OnInitDialog()
 		}
 	}
 
-	// ÉèÖÃ´Ë¶Ô»°¿òµÄÍ¼±ê¡£  µ±Ó¦ÓÃ³ÌĞòÖ÷´°¿Ú²»ÊÇ¶Ô»°¿òÊ±£¬¿ò¼Ü½«×Ô¶¯
-	//  Ö´ĞĞ´Ë²Ù×÷
-	SetIcon(m_hIcon, TRUE);			// ÉèÖÃ´óÍ¼±ê
-	SetIcon(m_hIcon, FALSE);		// ÉèÖÃĞ¡Í¼±ê
+	// è®¾ç½®æ­¤å¯¹è¯æ¡†çš„å›¾æ ‡ã€‚  å½“åº”ç”¨ç¨‹åºä¸»çª—å£ä¸æ˜¯å¯¹è¯æ¡†æ—¶ï¼Œæ¡†æ¶å°†è‡ªåŠ¨
+	// æ‰§è¡Œæ­¤æ“ä½œ
+	SetIcon(m_hIcon, TRUE);			// è®¾ç½®å¤§å›¾æ ‡
+	SetIcon(m_hIcon, FALSE);		// è®¾ç½®å°å›¾æ ‡
 
-	// TODO: ÔÚ´ËÌí¼Ó¶îÍâµÄ³õÊ¼»¯´úÂë
+	// TODO: åœ¨æ­¤æ·»åŠ é¢å¤–çš„åˆå§‹åŒ–ä»£ç 
 	m_list.SetExtendedStyle(LVS_EX_FULLROWSELECT | LVS_EX_GRIDLINES);
 	m_list.InsertColumn(0, _T(""), LVCFMT_CENTER, 1);
-	m_list.InsertColumn(1, _T("Õ¹ÏîÃû³Æ"), LVCFMT_CENTER, 150);
-	m_list.InsertColumn(2, _T("Õ¹ÏîIP"), LVCFMT_CENTER, 150);
-	m_list.InsertColumn(3, _T("Õ¹Ïî×´Ì¬"), LVCFMT_CENTER, 150);
-	m_list.InsertColumn(4, _T("Í¶Ó°»úIP"), LVCFMT_CENTER, 150);
-	m_list.InsertColumn(5, _T("Í¶Ó°»ú×´Ì¬"), LVCFMT_CENTER, 150);
-	m_list.InsertColumn(6, _T("MAC µØÖ·"), LVCFMT_CENTER, 150);
+	m_list.InsertColumn(1, _T("å±•é¡¹åç§°"), LVCFMT_CENTER, 150);
+	m_list.InsertColumn(2, _T("å±•é¡¹IP"), LVCFMT_CENTER, 150);
+	m_list.InsertColumn(3, _T("å±•é¡¹çŠ¶æ€"), LVCFMT_CENTER, 150);
+	m_list.InsertColumn(4, _T("æŠ•å½±æœºIP"), LVCFMT_CENTER, 150);
+	m_list.InsertColumn(5, _T("æŠ•å½±æœºçŠ¶æ€"), LVCFMT_CENTER, 150);
+	m_list.InsertColumn(6, _T("MAC åœ°å€"), LVCFMT_CENTER, 150);
 	m_list.ModifyStyle(0, LVS_REPORT);
 
 	GetDlgItem(IDC_PRO_OPEN)->EnableWindow(FALSE);
@@ -180,7 +186,7 @@ BOOL CServerDlg::OnInitDialog()
 				e._state = 0;
 				if (strcmp(_projector_ip, "null") == 0)
 				{
-					e._projector_ip = "ÎŞ";
+					e._projector_ip = "æ— ";
 					e._projector_state = -1;
 				}
 				else
@@ -206,10 +212,10 @@ BOOL CServerDlg::OnInitDialog()
 		DWORD num = MultiByteToWideChar(CP_ACP, 0, m_Exhibitions[i]._name.c_str(), -1, NULL, 0);
 		pWCHAR = (wchar_t*)malloc(num * sizeof(wchar_t));
 		if (pWCHAR == NULL)
-			free(pWCHAR);
-		
+			continue;  // ä¿®å¤ï¼šmalloc å¤±è´¥æ—¶è·³è¿‡æ­¤é¡¹ï¼Œè€Œä¸æ˜¯ç»§ç»­ä½¿ç”¨ç©ºæŒ‡é’ˆ
+
 		memset(pWCHAR, 0, num * sizeof(wchar_t));
-		//¶à×Ö½Ú×ª»»Îª¿í×Ö½Ú  
+		//å¤šå­—èŠ‚è½¬æ¢ä¸ºå®½å­—èŠ‚
 		MultiByteToWideChar(CP_ACP, 0, m_Exhibitions[i]._name.c_str(), -1, pWCHAR, num);
 		m_list.SetItemText(i, 1, pWCHAR);
 		free(pWCHAR);
@@ -217,19 +223,19 @@ BOOL CServerDlg::OnInitDialog()
 		num = MultiByteToWideChar(CP_ACP, 0, m_Exhibitions[i]._ip.c_str(), -1, NULL, 0);
 		pWCHAR = (wchar_t*)malloc(num * sizeof(wchar_t));
 		if (pWCHAR == NULL)
-			free(pWCHAR);
+			continue;  // ä¿®å¤ï¼šmalloc å¤±è´¥æ—¶è·³è¿‡æ­¤é¡¹
 
 		memset(pWCHAR, 0, num * sizeof(wchar_t));
 		MultiByteToWideChar(CP_ACP, 0, m_Exhibitions[i]._ip.c_str(), -1, pWCHAR, num);
 		m_list.SetItemText(i, 2, pWCHAR);
 		free(pWCHAR);
 
-		m_list.SetItemText(i, 3, _T("ÀëÏß"));
+		m_list.SetItemText(i, 3, _T("ç¦»çº¿"));
 
 		num = MultiByteToWideChar(CP_ACP, 0, m_Exhibitions[i]._projector_ip.c_str(), -1, NULL, 0);
 		pWCHAR = (wchar_t*)malloc(num * sizeof(wchar_t));
 		if (pWCHAR == NULL)
-			free(pWCHAR);
+			continue;  // ä¿®å¤ï¼šmalloc å¤±è´¥æ—¶è·³è¿‡æ­¤é¡¹
 
 		memset(pWCHAR, 0, num * sizeof(wchar_t));
 		MultiByteToWideChar(CP_ACP, 0, m_Exhibitions[i]._projector_ip.c_str(), -1, pWCHAR, num);
@@ -238,21 +244,21 @@ BOOL CServerDlg::OnInitDialog()
 
 		if (m_Exhibitions[i]._projector_state == -1)
 		{
-			m_list.SetItemText(i, 5, L"ÎŞ");
+			m_list.SetItemText(i, 5, L"æ— ");
 		}
 		else if (m_Exhibitions[i]._projector_state == 0)
 		{
-			m_list.SetItemText(i, 5, L"¹Ø»ú");
+			m_list.SetItemText(i, 5, L"å¼€æœº");
 		}
 		else if (m_Exhibitions[i]._projector_state == 1)
 		{
-			m_list.SetItemText(i, 5, L"¿ª»ú");
+			m_list.SetItemText(i, 5, L"å…³æœº");
 		}
 		USES_CONVERSION;
 		m_list.SetItemText(i, 6, A2T(m_Exhibitions[i]._mac.c_str()));
 	}
 
-	//´®¿Ú
+	//ä¸²å£
 	char _config_path1[MAX_PATH];
 	GetModuleFileNameA(NULL, _config_path1, MAX_PATH);
 	strrchr(_config_path1, '\\')[1] = 0;
@@ -288,7 +294,7 @@ BOOL CServerDlg::OnInitDialog()
 		int dsafs = 0;
 	}
 	m_MyServer.InitSocket(m_hWnd, 2345);
-	return TRUE;  // ³ı·Ç½«½¹µãÉèÖÃµ½¿Ø¼ş£¬·ñÔò·µ»Ø TRUE
+	return TRUE;  // é™¤éå°†ç„¦ç‚¹è®¾ç½®åˆ°æ§ä»¶ï¼Œå¦åˆ™è¿”å› TRUE
 }
 
 void CServerDlg::OnSysCommand(UINT nID, LPARAM lParam)
@@ -304,19 +310,19 @@ void CServerDlg::OnSysCommand(UINT nID, LPARAM lParam)
 	}
 }
 
-// Èç¹ûÏò¶Ô»°¿òÌí¼Ó×îĞ¡»¯°´Å¥£¬ÔòĞèÒªÏÂÃæµÄ´úÂë
-//  À´»æÖÆ¸ÃÍ¼±ê¡£  ¶ÔÓÚÊ¹ÓÃÎÄµµ/ÊÓÍ¼Ä£ĞÍµÄ MFC Ó¦ÓÃ³ÌĞò£¬
-//  Õâ½«ÓÉ¿ò¼Ü×Ô¶¯Íê³É¡£
+// å¦‚æœå‘å¯¹è¯æ¡†æ·»åŠ æœ€å°åŒ–æŒ‰é’®ï¼Œåˆ™éœ€è¦ä¸‹é¢çš„ä»£ç 
+//  æ¥ç»˜åˆ¶è¯¥å›¾æ ‡ã€‚  å¯¹äºä½¿ç”¨æ–‡æ¡£/è§†å›¾æ¨¡å‹çš„ MFC åº”ç”¨ç¨‹åºï¼Œ
+//  è¿™å°†ç”±æ¡†æ¶è‡ªåŠ¨å®Œæˆã€‚
 
 void CServerDlg::OnPaint()
 {
 	if (IsIconic())
 	{
-		CPaintDC dc(this); // ÓÃÓÚ»æÖÆµÄÉè±¸ÉÏÏÂÎÄ
+		CPaintDC dc(this); // ç”¨äºç»˜åˆ¶çš„è®¾å¤‡ä¸Šä¸‹æ–‡
 
 		SendMessage(WM_ICONERASEBKGND, reinterpret_cast<WPARAM>(dc.GetSafeHdc()), 0);
 
-		// Ê¹Í¼±êÔÚ¹¤×÷Çø¾ØĞÎÖĞ¾ÓÖĞ
+		// ä½¿å›¾æ ‡åœ¨å·¥ä½œåŒºçŸ©å½¢ä¸­å±…ä¸­
 		int cxIcon = GetSystemMetrics(SM_CXICON);
 		int cyIcon = GetSystemMetrics(SM_CYICON);
 		CRect rect;
@@ -324,7 +330,7 @@ void CServerDlg::OnPaint()
 		int x = (rect.Width() - cxIcon + 1) / 2;
 		int y = (rect.Height() - cyIcon + 1) / 2;
 
-		// »æÖÆÍ¼±ê
+		// ç»˜åˆ¶å›¾æ ‡
 		dc.DrawIcon(x, y, m_hIcon);
 	}
 	else
@@ -333,8 +339,8 @@ void CServerDlg::OnPaint()
 	}
 }
 
-//µ±ÓÃ»§ÍÏ¶¯×îĞ¡»¯´°¿ÚÊ±ÏµÍ³µ÷ÓÃ´Ëº¯ÊıÈ¡µÃ¹â±ê
-//ÏÔÊ¾¡£
+//å½“ç”¨æˆ·æ‹–åŠ¨æœ€å°åŒ–çª—å£æ—¶ç³»ç»Ÿè°ƒç”¨æ­¤å‡½æ•°å–å¾—å…‰æ ‡
+//æ˜¾ç¤ºã€‚
 HCURSOR CServerDlg::OnQueryDragIcon()
 {
 	return static_cast<HCURSOR>(m_hIcon);
@@ -344,14 +350,14 @@ HCURSOR CServerDlg::OnQueryDragIcon()
 
 void CServerDlg::OnPowerOffProjector()
 {
-	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
+	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
 	for(int i = 0; i < m_Exhibitions.size(); i++)
 	{
-		if (strcmp(m_Exhibitions[i]._projector_ip.c_str(), "ÎŞ") != 0)
+		if (strcmp(m_Exhibitions[i]._projector_ip.c_str(), "æ— ") != 0)
 		{
 			int client_socket = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
 			if (client_socket != INVALID_SOCKET) {
-				// ÅäÖÃĞÅÏ¢  
+				// é…ç½®ä¿¡æ¯   
 
 				struct sockaddr_in sockaddr;
 				sockaddr.sin_addr.S_un.S_addr = inet_addr(m_Exhibitions[i]._projector_ip.c_str());
@@ -359,7 +365,7 @@ void CServerDlg::OnPowerOffProjector()
 				sockaddr.sin_family = AF_INET;
 				// end
 
-				int ret = connect(client_socket, (struct sockaddr*)&sockaddr, sizeof(sockaddr)); // Á¬½Ó socket  
+				int ret = connect(client_socket, (struct sockaddr*)&sockaddr, sizeof(sockaddr)); // è¿æ¥ socket    
 				if (ret != 0) {
 					goto Failed;
 				}
@@ -378,7 +384,7 @@ void CServerDlg::OnPowerOffProjector()
 
 			Failed:
 				if (client_socket != INVALID_SOCKET) {
-					closesocket(client_socket); // ¹Øµô socket  
+					closesocket(client_socket); //å…³æ‰ socket    
 				}
 			}
 		}
@@ -390,11 +396,11 @@ void CServerDlg::OnPowerOnProjector()
 {
 	for (int i = 0; i < m_Exhibitions.size(); i++)
 	{
-		if (strcmp(m_Exhibitions[i]._projector_ip.c_str(), "ÎŞ") != 0)
+		if (strcmp(m_Exhibitions[i]._projector_ip.c_str(), "æ— ") != 0)
 		{
 			int client_socket = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
 			if (client_socket != INVALID_SOCKET) {
-				// ÅäÖÃĞÅÏ¢  
+				// é…ç½®ä¿¡æ¯ 
 
 				struct sockaddr_in sockaddr;
 				sockaddr.sin_addr.S_un.S_addr = inet_addr(m_Exhibitions[i]._projector_ip.c_str());
@@ -402,7 +408,7 @@ void CServerDlg::OnPowerOnProjector()
 				sockaddr.sin_family = AF_INET;
 				// end
 
-				int ret = connect(client_socket, (struct sockaddr*)&sockaddr, sizeof(sockaddr)); // Á¬½Ó socket  
+				int ret = connect(client_socket, (struct sockaddr*)&sockaddr, sizeof(sockaddr)); // è¿æ¥ socket  
 				if (ret != 0) {
 					goto Failed;
 				}
@@ -421,7 +427,7 @@ void CServerDlg::OnPowerOnProjector()
 
 			Failed:
 				if (client_socket != INVALID_SOCKET) {
-					closesocket(client_socket); // ¹Øµô socket  
+					closesocket(client_socket); // å…³æ‰ socket  
 				}
 			}
 		}
@@ -431,7 +437,7 @@ void CServerDlg::OnPowerOnProjector()
 
 LRESULT CServerDlg::DefWindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 {
-	// TODO: ÔÚ´ËÌí¼Ó×¨ÓÃ´úÂëºÍ/»òµ÷ÓÃ»ùÀà
+	// TODO: åœ¨æ­¤æ·»åŠ ä¸“ç”¨ä»£ç å’Œ/æˆ–è°ƒç”¨åŸºç±»
 
 	m_MyServer.DefWindowProc(message, wParam, lParam);
 	if (message == WM_ADD_SCOKET)
@@ -442,7 +448,7 @@ LRESULT CServerDlg::DefWindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 			if (strcmp(_ip, m_Exhibitions[i]._ip.c_str()) == 0)
 			{
 				m_Exhibitions[i]._state = 1;
-				m_list.SetItemText(i, 3, _T("ÔÚÏß"));
+				m_list.SetItemText(i, 3, _T("åœ¨çº¿"));
 			}
 		}
 	}
@@ -454,7 +460,7 @@ LRESULT CServerDlg::DefWindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 			if (strcmp(_ip, m_Exhibitions[i]._ip.c_str()) == 0)
 			{
 				m_Exhibitions[i]._state = 0;
-				m_list.SetItemText(i, 3, _T("ÀëÏß"));
+				m_list.SetItemText(i, 3, _T("ç¦»çº¿"));
 			}
 		}
 	}
@@ -499,7 +505,7 @@ LRESULT CServerDlg::DefWindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 			e._state = 0;
 			if (!_sendbase->isProjector)
 			{
-				e._projector_ip = "ÎŞ";
+				e._projector_ip = "æ— ";
 				e._projector_state = -1;
 			}
 			else
@@ -561,7 +567,7 @@ LRESULT CServerDlg::DefWindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 					free(pWCHAR);
 
 				memset(pWCHAR, 0, num * sizeof(wchar_t));
-				//¶à×Ö½Ú×ª»»Îª¿í×Ö½Ú  
+				//å¤šå­—èŠ‚è½¬æ¢ä¸ºå®½å­—èŠ‚  
 				MultiByteToWideChar(CP_ACP, 0, m_Exhibitions[i]._name.c_str(), -1, pWCHAR, num);
 				m_list.SetItemText(i, 1, pWCHAR);
 				free(pWCHAR);
@@ -576,7 +582,7 @@ LRESULT CServerDlg::DefWindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 				m_list.SetItemText(i, 2, pWCHAR);
 				free(pWCHAR);
 
-				m_list.SetItemText(i, 3, _T("ÔÚÏß"));
+				m_list.SetItemText(i, 3, _T("åœ¨çº¿"));
 
 				num = MultiByteToWideChar(CP_ACP, 0, m_Exhibitions[i]._projector_ip.c_str(), -1, NULL, 0);
 				pWCHAR = (wchar_t*)malloc(num * sizeof(wchar_t));
@@ -591,15 +597,15 @@ LRESULT CServerDlg::DefWindowProc(UINT message, WPARAM wParam, LPARAM lParam)
 				m_Exhibitions[i]._state = 1;
 				if (m_Exhibitions[i]._projector_state == -1)
 				{
-					m_list.SetItemText(i, 5, L"ÎŞ");
+					m_list.SetItemText(i, 5, L"æ— ");
 				}
 				else if (m_Exhibitions[i]._projector_state == 0)
 				{
-					m_list.SetItemText(i, 5, L"¹Ø»ú");
+					m_list.SetItemText(i, 5, L"å…³æœº");
 				}
 				else if (m_Exhibitions[i]._projector_state == 1)
 				{
-					m_list.SetItemText(i, 5, L"¿ª»ú");
+					m_list.SetItemText(i, 5, L"å¼€æœº");
 				}
 				USES_CONVERSION;
 				m_list.SetItemText(i, 6, A2T(m_Exhibitions[i]._mac.c_str()));
@@ -728,7 +734,7 @@ void CServerDlg::OnPowerOffPC()
 
 void CServerDlg::OnAddVoice()
 {
-	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
+	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
 	char * msg = "Volume++";
 	for (unsigned int i = 0; i < CMyServer::m_Client.size(); i++)
 	{
@@ -740,7 +746,7 @@ void CServerDlg::OnAddVoice()
 
 void CServerDlg::OnReduceVoice()
 {
-	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
+	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
 	char * msg = "Volume--";
 	for (unsigned int i = 0; i < CMyServer::m_Client.size(); i++)
 	{
@@ -752,7 +758,7 @@ void CServerDlg::OnReduceVoice()
 
 void CServerDlg::OnMuteVolume()
 {
-	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
+	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
 	char * msg = "MuteVolume";
 	for (unsigned int i = 0; i < CMyServer::m_Client.size(); i++)
 	{
@@ -764,7 +770,7 @@ void CServerDlg::OnMuteVolume()
 
 void CServerDlg::StartVolume()
 {
-	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
+	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
 	char * msg = "StartVolume";
 	for (unsigned int i = 0; i < CMyServer::m_Client.size(); i++)
 	{
@@ -826,7 +832,7 @@ void CServerDlg::OnCbnSelchangeCombo1()
 
 void CServerDlg::OnOpenLight()
 {
-	// TODO: ÔÚ´ËÌí¼Ó¿Ø¼şÍ¨Öª´¦Àí³ÌĞò´úÂë
+	// TODO: åœ¨æ­¤æ·»åŠ æ§ä»¶é€šçŸ¥å¤„ç†ç¨‹åºä»£ç 
 	ControlLight(0, true, true);
 }
 
@@ -836,7 +842,7 @@ void CServerDlg::OnCloseLight()
 	ControlLight(0, false, true);
 }
 
-/* CRC ¸ßÎ»×Ö½ÚÖµ±í */
+/* CRC é«˜ä½å­—èŠ‚å€¼è¡¨ */
 const UINT8 auchCRCHi[] = {
 	0x00, 0xC1, 0x81, 0x40, 0x01, 0xC0, 0x80, 0x41, 0x01, 0xC0,
 	0x80, 0x41, 0x00, 0xC1, 0x81, 0x40, 0x01, 0xC0, 0x80, 0x41,
@@ -866,7 +872,7 @@ const UINT8 auchCRCHi[] = {
 	0x80, 0x41, 0x00, 0xC1, 0x81, 0x40
 };
 
-/* CRCµÍÎ»×Ö½ÚÖµ±í*/
+/* CRCä½ä½å­—èŠ‚å€¼è¡¨*/
 const UINT8 auchCRCLo[] = {
 	0x00, 0xC0, 0xC1, 0x01, 0xC3, 0x03, 0x02, 0xC2, 0xC6, 0x06,
 	0x07, 0xC7, 0x05, 0xC5, 0xC4, 0x04, 0xCC, 0x0C, 0x0D, 0xCD,
@@ -899,25 +905,25 @@ const UINT8 auchCRCLo[] = {
 
 UINT16 crc16(UINT8 *puchMsg, UINT8 usDataLen)
 {
-	UINT8  uchCRCHi = 0xFF; /* ¸ßCRC×Ö½Ú³õÊ¼»¯ */
-	UINT8  uchCRCLo = 0xFF; /* µÍCRC×Ö½Ú³õÊ¼»¯ */
-	UINT16 uIndex;          /* CRCÑ­»·ÖĞµÄË÷Òı */
+	UINT8  uchCRCHi = 0xFF; /* é«˜CRCå­—èŠ‚åˆå§‹åŒ– */
+	UINT8  uchCRCLo = 0xFF; /* ä½CRCå­—èŠ‚åˆå§‹åŒ– */
+	UINT16 uIndex;          /* CRCå¾ªç¯ä¸­çš„ç´¢å¼• */
 
-	while (usDataLen--)        /* ´«ÊäÏûÏ¢»º³åÇø  */
+	while (usDataLen--)        /* ä¼ è¾“æ¶ˆæ¯ç¼“å†²åŒº  */
 	{
-		uIndex = uchCRCHi^*puchMsg++; /* ¼ÆËãCRC */
+		uIndex = uchCRCHi^*puchMsg++; /* è®¡ç®—CRC */
 		uchCRCHi = uchCRCLo^auchCRCHi[uIndex];
 		uchCRCLo = auchCRCLo[uIndex];
 	}
 	return (uchCRCHi << 8 | uchCRCLo);
 }
 
-//×Ö·û´®·Ö¸îº¯Êı
+//å­—ç¬¦ä¸²åˆ†å‰²å‡½æ•°
 std::vector<std::string> split(std::string str, std::string pattern)
 {
 	std::string::size_type pos;
 	std::vector<std::string> result;
-	str += pattern;//À©Õ¹×Ö·û´®ÒÔ·½±ã²Ù×÷
+	str += pattern;//æ‰©å±•å­—ç¬¦ä¸²ä»¥æ–¹ä¾¿æ“ä½œ
 	int size = str.size();
 	for (int i = 0; i < size; i++)
 	{
@@ -962,7 +968,7 @@ void CServerDlg::OnControlPower(CServerDlg *p, bool bDo)
 	}
 	else
 	{
-		//È«¹Ø 01 0F 00 00 00 12 03 00 00 00  D8 75
+		//å…¨å…³ 01 0F 00 00 00 12 03 00 00 00  D8 75
 		int len = 0;
 		std::string ret = IntoX("01 0F 00 00 00 12 03 00 00 00  D8 75", &len);
 		pThis->m_pClient->SendMsg(ret.c_str(), len);
@@ -977,7 +983,7 @@ void CServerDlg::ControlPower(UINT8 index, bool bDo, bool all)
 		t->detach();
 		if (bDo)
 		{
-			//È«¿ª 01 0F 00 00 00 12 03 FF FF FF  E9 F5 			
+			//å…¨å¼€ 01 0F 00 00 00 12 03 FF FF FF  E9 F5 			
 			//int len = 0;
 			//std::string ret = IntoX("01 0F 00 00 00 12 03 FF FF FF  E9 F5", &len);
 			//m_pClient->SendMsg(ret.c_str(), len);		
@@ -985,7 +991,7 @@ void CServerDlg::ControlPower(UINT8 index, bool bDo, bool all)
 		}
 		else
 		{
-			//È«¹Ø 01 0F 00 00 00 12 03 00 00 00  D8 75
+			//å…¨å…³ 01 0F 00 00 00 12 03 00 00 00  D8 75
 			/*int len = 0;
 			std::string ret = IntoX("01 0F 00 00 00 12 03 00 00 00  D8 75", &len);
 			m_pClient->SendMsg(ret.c_str(), len);*/
@@ -1090,10 +1096,10 @@ bool CServerDlg::ComptureStart(CString strMac)
 	for (int i = 1; i <= 16; i++)
 		for (int j = 0; j < 6; j++)
 			buf[i * 6 + j] = mac[j];
-	delete mac;
+	delete[] mac;  // ä¿®å¤ï¼šä½¿ç”¨ delete[] é‡Šæ”¾æ•°ç»„
 
 	int nReturn = sendto(socketclient, (char*)buf, nSendSize, 0, (SOCKADDR*)&AddrSrv, sizeof(SOCKADDR));
-	delete buf;
+	delete[] buf;  // ä¿®å¤ï¼šä½¿ç”¨ delete[] é‡Šæ”¾æ•°ç»„
 	return nReturn == nSendSize;
 }
 
@@ -1104,10 +1110,10 @@ void CServerDlg::StringSplit(CString source, CStringArray &  dest, CString  divi
 	{
 		if (source.GetAt(i) == division)
 		{
-			dest.Add(source.Left(i));          // È¥µôÓÒ±ß   
+			dest.Add(source.Left(i));          // å»æ‰å³è¾¹   
 			for (int j = 0;j  < (dest.GetSize() - 1);j++)
 			{
-				dest[dest.GetSize() - 1] = dest[dest.GetSize() - 1].Right(dest[dest.GetSize() - 1].GetLength() - dest[j].GetLength() - 1);   // È¥µô×ó±ß   
+				dest[dest.GetSize() - 1] = dest[dest.GetSize() - 1].Right(dest[dest.GetSize() - 1].GetLength() - dest[j].GetLength() - 1);   // å»æ‰å·¦è¾¹  
 			}
 		}
 	}
@@ -1150,7 +1156,7 @@ void CServerDlg::OnCloseAll()
 
 void CServerDlg::OnTimer(UINT_PTR nIDEvent)
 {
-	// TODO: ÔÚ´ËÌí¼ÓÏûÏ¢´¦Àí³ÌĞò´úÂëºÍ/»òµ÷ÓÃÄ¬ÈÏÖµ
+	// TODO: åœ¨æ­¤æ·»åŠ æ¶ˆæ¯å¤„ç†ç¨‹åºä»£ç å’Œ/æˆ–è°ƒç”¨é»˜è®¤å€¼
 	if (nIDEvent == 1)
 	{
 		KillTimer(nIDEvent);

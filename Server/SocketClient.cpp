@@ -4,13 +4,15 @@
 
 #pragma warning(disable: 4996)
 
-SOCKET m_ClientSocket;
+// 修复：移除全局变量，改为使用类成员变量
+// SOCKET m_ClientSocket;  // 已移除全局变量
 
 CSocketClient::CSocketClient(void)
 {
 	m_bRunSocket = false;
 	m_bRunThread = false;
 	m_ClientSocket = INVALID_SOCKET;
+	m_hThread = NULL;  // 修复：初始化线程句柄
 }
 
 
@@ -20,7 +22,16 @@ CSocketClient::~CSocketClient(void)
 
 	m_bRunThread = false;
 
-	Sleep(100);
+	// 修复：等待线程结束并关闭句柄
+	if (m_hThread != NULL)
+	{
+		WaitForSingleObject(m_hThread, 2000);  // 等待最多2秒
+		CloseHandle(m_hThread);
+		m_hThread = NULL;
+	}
+
+	// 修复：清理 Winsock 资源（与 InitSocket 中的 WSAStartup 配对）
+	WSACleanup();
 }
 
 void CSocketClient::CloseSocke()
@@ -57,7 +68,13 @@ void CSocketClient::InitSocket(HWND _Hwnd, int _Port, const char* _ip)
 
 	m_bRunThread = true;
 
-	CreateThread(NULL, 0, ThreadFun, this, 0, NULL);
+	// 修复：保存线程句柄以便后续关闭
+	m_hThread = CreateThread(NULL, 0, ThreadFun, this, 0, NULL);
+	if (m_hThread == NULL)
+	{
+		MessageBox(m_hwnd, L"Failed to create thread", L"Error", 0);
+		m_bRunThread = false;
+	}
 }
 
 DWORD WINAPI CSocketClient::ThreadFun(LPVOID lparam)
@@ -80,8 +97,8 @@ DWORD CSocketClient::ThreadFun()
 			}
 
 			sockaddr_in saServer;
-			saServer.sin_family = AF_INET; //��ַ����  
-			saServer.sin_port = htons(m_nPort); //ע��ת��Ϊ�������  
+			saServer.sin_family = AF_INET; //地址家族  
+			saServer.sin_port = htons(m_nPort); //注意转化为网络节序  
 			saServer.sin_addr.S_un.S_addr = inet_addr(m_IP);  
 			//inet_pton(AF_INET, m_IP, &saServer.sin_addr);
 			if (SOCKET_ERROR == connect(m_ClientSocket, (SOCKADDR *)&saServer, sizeof(saServer)))
