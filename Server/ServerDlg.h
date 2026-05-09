@@ -1,5 +1,5 @@
 
-// ServerDlg.h : 头文件
+// ServerDlg.h : 头锟侥硷拷
 //
 
 #pragma once
@@ -12,36 +12,36 @@
 
 struct MyExhibition
 {
-	string _name;  //展项名称
-	string _ip;    //展项ip
-	string _mac;   //mac地址
-	int    _state; //0:离线 1:在线
-	string _projector_ip;//投影机IP
-	int    _projector_state;//投影机状态 -1:没有 0:关机 1:开机
+	string _name;  //展锟斤拷锟斤拷锟斤拷
+	string _ip;    //展锟斤拷ip
+	string _mac;   //mac锟斤拷址
+	int    _state; //0:锟斤拷锟斤拷 1:锟斤拷锟斤拷
+	string _projector_ip;//投影锟斤拷IP
+	int    _projector_state;//投影锟斤拷状态 -1:没锟斤拷 0:锟截伙拷 1:锟斤拷锟斤拷
 };
 
-// CServerDlg 对话框
+// CServerDlg 锟皆伙拷锟斤拷
 class CServerDlg : public CDialogEx
 {
-// 构造
+// 锟斤拷锟斤拷
 public:
-	CServerDlg(CWnd* pParent = NULL);	// 标准构造函数
+	CServerDlg(CWnd* pParent = NULL);	// 锟斤拷准锟斤拷锟届函锟斤拷
 	~CServerDlg();
 
-// 对话框数据
+// 锟皆伙拷锟斤拷锟斤拷锟斤拷
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_SERVER_DIALOG };
 #endif
 
 	protected:
-	virtual void DoDataExchange(CDataExchange* pDX);	// DDX/DDV 支持
+	virtual void DoDataExchange(CDataExchange* pDX);	// DDX/DDV 支锟斤拷
 
 
-// 实现
+// 实锟斤拷
 protected:
 	HICON m_hIcon;
 
-	// 生成的消息映射函数
+	// 锟斤拷锟缴碉拷锟斤拷息映锟戒函锟斤拷
 	virtual BOOL OnInitDialog();
 	afx_msg void OnSysCommand(UINT nID, LPARAM lParam);
 	afx_msg void OnPaint();
@@ -69,13 +69,17 @@ public:
 	std::shared_ptr<CSocketClient> m_pClient;
 private:
 	std::shared_ptr<SerialPort> m_pSerialPort;
-	
+
 	int	m_nLightIndex[12];
 	int	m_nWaitTimer;
+
+	// 姣忓ぉ鑷姩閲嶅惎鐨勬椂闂达紙鍙慨鏀癸級
+	static const int RESTART_HOUR = 0;    // 閲嶅惎灏忔椂 (0-23)
+	static const int RESTART_MINUTE = 0;  // 閲嶅惎鍒嗛挓 (0-59)
 	
 	void ControlPower(UINT8 doUint[16]);
 	void ControlLight(UINT8 index, bool bDo, bool all = false);
-	static std::string IntoX(std::string cmd, int* len);//字符转十六进制
+	static std::string IntoX(std::string cmd, int* len);//锟街凤拷转十锟斤拷锟斤拷锟斤拷
 	char m_strSlectIp[50];
 	CString m_strSlectMac;
 	void ControlExt(const char* _exhName);
@@ -83,6 +87,7 @@ private:
 	void StringSplit(CString source, CStringArray &  dest, CString  division);
 	void OnOpenAll();
 	void OnCloseAll();
+	void ScheduleMidnightRestart();
 public:
 	afx_msg void OnCbnSelchangeCombo1();
 	afx_msg void OnOpenLight();

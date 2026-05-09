@@ -294,6 +294,10 @@ BOOL CServerDlg::OnInitDialog()
 		int dsafs = 0;
 	}
 	m_MyServer.InitSocket(m_hWnd, 2345);
+
+	// 精确设置到下一个0点的定时器
+	ScheduleMidnightRestart();
+
 	return TRUE;  // 除非将焦点设置到控件，否则返回 TRUE
 }
 
@@ -1154,6 +1158,37 @@ void CServerDlg::OnCloseAll()
 	SetTimer(2, m_nWaitTimer * 1000, nullptr);
 }
 
+void CServerDlg::ScheduleMidnightRestart()
+{
+	// 计算距离下一个重启时间点的毫秒数
+	SYSTEMTIME st;
+	GetLocalTime(&st);
+
+	// 今天已过去的秒数
+	DWORD dwElapsedSec = (DWORD)st.wHour * 3600 + st.wMinute * 60 + st.wSecond;
+	// 目标重启时间的秒数
+	DWORD dwTargetSec = (DWORD)RESTART_HOUR * 3600 + RESTART_MINUTE * 60;
+
+	DWORD dwUntilRestart;
+	if (dwElapsedSec < dwTargetSec)
+	{
+		// 今天还没到重启时间，计算到今天重启时间的毫秒数
+		dwUntilRestart = (dwTargetSec - dwElapsedSec) * 1000 - st.wMilliseconds;
+	}
+	else
+	{
+		// 今天已过重启时间，计算到明天重启时间的毫秒数
+		const DWORD dwDayMs = 24 * 3600 * 1000;
+		dwUntilRestart = dwDayMs - (dwElapsedSec - dwTargetSec) * 1000 - st.wMilliseconds;
+	}
+
+	// 至少等1秒，防止刚好在重启时间启动时立即再次触发
+	if (dwUntilRestart < 1000)
+		dwUntilRestart += 24 * 3600 * 1000;
+
+	SetTimer(4, dwUntilRestart, nullptr);
+}
+
 void CServerDlg::OnTimer(UINT_PTR nIDEvent)
 {
 	// TODO: 在此添加消息处理程序代码和/或调用默认值
@@ -1179,6 +1214,28 @@ void CServerDlg::OnTimer(UINT_PTR nIDEvent)
 	{
 		KillTimer(nIDEvent);
 		OnOpenAll();
+	}
+	else if (nIDEvent == 4)
+	{
+		// 到达重启时间，延迟启动新实例
+		TCHAR szPath[MAX_PATH];
+		GetModuleFileName(NULL, szPath, MAX_PATH);
+
+		// 构造延迟启动命令：等待10秒后启动新实例
+		TCHAR szCmd[MAX_PATH * 2];
+		_stprintf_s(szCmd, _T("/c timeout /t 10 /nobreak >nul && start \"\" \"%s\""), szPath);
+
+		// 启动延迟命令（隐藏窗口）
+		ShellExecute(NULL, _T("open"), _T("cmd.exe"), szCmd, NULL, SW_HIDE);
+
+		// 关闭所有定时器，确保资源清理
+		KillTimer(1);
+		KillTimer(2);
+		KillTimer(3);
+		KillTimer(4);
+
+		// 发送关闭消息
+		PostMessage(WM_CLOSE);
 	}
 	CDialogEx::OnTimer(nIDEvent);
 }
